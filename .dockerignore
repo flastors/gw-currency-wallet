@@ -1,0 +1,7 @@
+builds/
+*.env
+*.http
+*.log
+docker-compose.local.yaml
+Makefile
+README.md

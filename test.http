@@ -1,0 +1,58 @@
+###
+POST http://localhost:8080/api/v1/register
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "email": "test@test.com",
+  "password": "testpassword"
+}
+
+
+###
+POST http://localhost:8080/api/v1/login
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "testpassword"
+}
+
+###
+GET http://localhost:8080/api/v1/balance
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMWQ0MDMyN2EtZWY5ZS00MTQ3LWIyNzQtN2NmZjg0Zjc3OTU0IiwiZXhwIjoxNzczNjEwODg2LCJuYmYiOjE3NzM2MDcyODYsImlhdCI6MTc3MzYwNzI4Nn0.zqtgLjTjRXmMU9OWaIFg-AGmrQ43ToSqFiem3f6ATNk
+
+###
+POST http://localhost:8080/api/v1/wallet/deposit
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMWQ0MDMyN2EtZWY5ZS00MTQ3LWIyNzQtN2NmZjg0Zjc3OTU0IiwiZXhwIjoxNzczNjEwODg2LCJuYmYiOjE3NzM2MDcyODYsImlhdCI6MTc3MzYwNzI4Nn0.zqtgLjTjRXmMU9OWaIFg-AGmrQ43ToSqFiem3f6ATNk
+content-type: application/json
+
+{
+  "currency": "RUB",
+  "amount": 500
+}
+
+###
+POST http://localhost:8080/api/v1/wallet/withdraw
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMWQ0MDMyN2EtZWY5ZS00MTQ3LWIyNzQtN2NmZjg0Zjc3OTU0IiwiZXhwIjoxNzczNjEwODg2LCJuYmYiOjE3NzM2MDcyODYsImlhdCI6MTc3MzYwNzI4Nn0.zqtgLjTjRXmMU9OWaIFg-AGmrQ43ToSqFiem3f6ATNk
+content-type: application/json
+
+{
+  "currency": "RUB",
+  "amount": 500
+}
+
+###
+GET http://localhost:8080/api/v1/exchange/rates
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMWQ0MDMyN2EtZWY5ZS00MTQ3LWIyNzQtN2NmZjg0Zjc3OTU0IiwiZXhwIjoxNzczNjEwODg2LCJuYmYiOjE3NzM2MDcyODYsImlhdCI6MTc3MzYwNzI4Nn0.zqtgLjTjRXmMU9OWaIFg-AGmrQ43ToSqFiem3f6ATNk
+
+###
+POST http://localhost:8080/api/v1/exchange
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMWQ0MDMyN2EtZWY5ZS00MTQ3LWIyNzQtN2NmZjg0Zjc3OTU0IiwiZXhwIjoxNzczNjEwODg2LCJuYmYiOjE3NzM2MDcyODYsImlhdCI6MTc3MzYwNzI4Nn0.zqtgLjTjRXmMU9OWaIFg-AGmrQ43ToSqFiem3f6ATNk
+content-type: application/json
+
+{
+  "from_currency": "RUB",
+  "to_currency": "USD",
+  "amount": 1
+}

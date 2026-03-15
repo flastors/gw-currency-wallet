@@ -1,0 +1,322 @@
+basePath: /api
+definitions:
+  v1.DepositBalanceRequest:
+    properties:
+      amount:
+        type: number
+      currency:
+        type: string
+    type: object
+  v1.DepositBalanceResponse:
+    properties:
+      balance:
+        additionalProperties:
+          format: float32
+          type: number
+        type: object
+      message:
+        type: string
+    type: object
+  v1.ExchangeCurrencyRequest:
+    properties:
+      amount:
+        type: number
+      from_currency:
+        type: string
+      to_currency:
+        type: string
+    type: object
+  v1.ExchangeCurrencyResponse:
+    properties:
+      exchanged_amount:
+        type: number
+      message:
+        type: string
+      new_balance:
+        additionalProperties:
+          format: float32
+          type: number
+        type: object
+    type: object
+  v1.ExchangeRatesResponse:
+    properties:
+      rates:
+        additionalProperties:
+          format: float32
+          type: number
+        type: object
+    type: object
+  v1.GetWalletResponse:
+    properties:
+      balance:
+        additionalProperties:
+          format: float32
+          type: number
+        type: object
+    type: object
+  v1.LoginRequest:
+    properties:
+      password:
+        type: string
+      username:
+        type: string
+    type: object
+  v1.LoginResponse:
+    properties:
+      token:
+        type: string
+    type: object
+  v1.RegisterRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+      username:
+        type: string
+    type: object
+  v1.RegisterResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  v1.WithdrawBalanceRequest:
+    properties:
+      amount:
+        type: number
+      currency:
+        type: string
+    type: object
+  v1.WithdrawBalanceResponse:
+    properties:
+      balance:
+        additionalProperties:
+          format: float32
+          type: number
+        type: object
+      message:
+        type: string
+    type: object
+info:
+  contact: {}
+  description: REST API for WalletService
+  title: WalletService API
+  version: "1.0"
+paths:
+  /v1/balance:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1.GetWalletResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            type: string
+        "404":
+          description: Not Found
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Получить баланс кошелька
+      tags:
+      - wallet
+  /v1/exchange/:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Exchange payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/v1.ExchangeCurrencyRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1.ExchangeCurrencyResponse'
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "401":
+          description: Unauthorized
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Обмен валюты
+      tags:
+      - exchange
+  /v1/exchange/rates:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1.ExchangeRatesResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Получить курсы валют
+      tags:
+      - exchange
+  /v1/login:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Login payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/v1.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1.LoginResponse'
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "401":
+          description: Unauthorized
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      summary: Логин пользователя
+      tags:
+      - user
+  /v1/register:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Register payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/v1.RegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/v1.RegisterResponse'
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      summary: Регистрация пользователя
+      tags:
+      - user
+  /v1/wallet/deposit:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Deposit payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/v1.DepositBalanceRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1.DepositBalanceResponse'
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "401":
+          description: Unauthorized
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Пополнить баланс
+      tags:
+      - wallet
+  /v1/wallet/withdraw:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Withdraw payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/v1.WithdrawBalanceRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1.WithdrawBalanceResponse'
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "401":
+          description: Unauthorized
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Снять средства
+      tags:
+      - wallet
+securityDefinitions:
+  BearerAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
